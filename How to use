@@ -1,0 +1,45 @@
+How to use :--
+
+Save file (e.g., yolo_trainer.py) and run:
+
+python yolo_trainer.py
+
+
+Wait while the model downloads (first run). Press:
+
+1 Pushup mode
+
+2 Squat mode
+
+3 Yoga checker
+
+4 Jumping Jack mode
+
+5 Burpee mode
+
+6 Full Body (auto)
+
+m Menu
+
+q Quit
+
+📝 Notes, tuning & tips
+
+YOLOv8 pose keypoint mapping follows COCO order (17 keypoints). If you change model/version, verify mapping.
+
+If detection is noisy, try a heavier model: yolov8m-pose.pt or yolov8l-pose.pt in the YOLO(...) constructor (more accurate, slower).
+
+Tweak thresholds in the counter functions (angle cutoffs, feet_apart multiplier) to match camera distance and your height.
+
+Use torch + GPU for much faster inference with heavier models.
+
+Voice uses pyttsx3 (offline). Adjust voice speed via:
+
+engine.setProperty('rate', 150)  # default ~200
+engine.setProperty('voice', voice_id)  # choose installed voice
+
+
+For multiple people in frame the script currently uses the first detected person. You can extend it to track multiple people by iterating r.keypoints.data if present.
+
+
+
